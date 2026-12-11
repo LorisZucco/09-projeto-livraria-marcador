@@ -5,12 +5,12 @@ import Footer from "../../organisms/Footer"
 
 export default function Layout({ children }) {
   return (
-    <>
+    <div className={styles.layout}>
     <Header/>
-    <main>
+    <main className={styles.content}>
     {children}
     </main>
     <Footer/>
-    </>
+    </div>
   )
 }
