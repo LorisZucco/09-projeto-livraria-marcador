@@ -1,16 +1,14 @@
-import './App.css'
-import Footer from './components/organisms/Footer'
-import Header from './components/organisms/Header'
+import "./App.css";
+import Layout from "./components/template/Layout";
 
 function App() {
-
-
   return (
     <>
-    <Header/>
-    <Footer/>
-  </>
-  )
+      <Layout>
+        <h1>Livraria Marcador</h1>
+      </Layout>
+    </>
+  );
 }
 
-export default App
+export default App;
