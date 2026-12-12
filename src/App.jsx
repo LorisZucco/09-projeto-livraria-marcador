@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import "./App.css";
 
 import Layout from "./components/template/Layout";
+import Books from "./pages/Books";
+import Bag from "./pages/Bag";
 
 function App() {
   return (
@@ -18,6 +20,8 @@ function App() {
               </>
             }
           />
+          <Route path="/livros" element={<Books />} />
+          <Route path="/sacola" element={<Bag />} />
         </Routes>
       </Layout>
     </BrowserRouter>
