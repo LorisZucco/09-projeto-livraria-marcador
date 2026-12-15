@@ -11,7 +11,7 @@ function linkClass({ isActive }) {
 export default function Header() {
   return (
     <header className={styles.header}>
-      <Link className={styles.logo} to={"/livros"}>
+      <Link to={"/livros"} className={styles.logo}>
         Livraria Marcador
       </Link>
 
