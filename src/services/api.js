@@ -1,11 +1,50 @@
-const apiUrl = "https://api-livraria.coolify.fps92.dev";
+const apiURL = "https://api-livraria.coolify.fps92.dev";
 
 async function getBooks() {
-  const response = await fetch(`${apiUrl}/books`);
+  try {
+    const response = await fetch(`${apiURL}/books`);
 
-  const data = await response.json();
+    if (!response.ok) {
+      throw new Error(`A API respondeu ${response.status}`);
+    }
 
-  console.log(data);
+    const data = await response.json();
+
+    console.log(data);
+
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error("Não foi possível carregar os livros!");
+  }
 }
 
-getBooks();
+// getBooks();
+
+async function getBookById(id) {
+  try {
+    const response = await fetch(`${apiURL}/books/${id}`);
+
+    if (response.status == 404) {
+      const data = await response.json();
+      //console.log(data.message);
+
+      throw new Error(data.message);
+    }
+
+    if (!response.ok) {
+      throw new Error(`A API respondeu ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    console.log(data);
+
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error("Não foi possível carregar os livros!");
+  }
+}
+
+getBookById(1999);
