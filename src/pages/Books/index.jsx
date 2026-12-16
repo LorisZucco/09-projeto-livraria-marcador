@@ -1,7 +1,5 @@
 import { useEffect, useEffectEvent, useState } from "react";
 
-import styles from "./books.module.css";
-
 import { getBooks } from "../../services/api";
 
 export default function Books() {
