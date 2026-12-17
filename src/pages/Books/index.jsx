@@ -1,13 +1,15 @@
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useState } from "react";
 
 import styles from "./books.module.css";
+
+import BookCard from "../../components/molecule/BookCard";
 
 import { getBooks } from "../../services/api";
 
 export default function Books() {
   const [books, setBooks] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
-  const [isloading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function loadBooks() {
@@ -27,16 +29,18 @@ export default function Books() {
   return (
     <section>
       <h1>Livros</h1>
-      {isloading ? (
+
+      {isLoading ? (
         <p>Carregando livros...</p>
       ) : (
         books.length == 0 && <p>Lista de livros vazia</p>
       )}
+
       {errorMessage != "" && <p>{errorMessage}</p>}
 
       <ul>
         {books.map((book) => (
-          <li key={book.id}>{book.title}</li>
+          <BookCard key={book.id} book={book} />
         ))}
       </ul>
     </section>
