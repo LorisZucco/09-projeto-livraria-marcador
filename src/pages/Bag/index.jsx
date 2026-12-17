@@ -1,5 +1,3 @@
-import styles from "./bag.module.css";
-
 export default function Bag() {
   return (
     <section>
