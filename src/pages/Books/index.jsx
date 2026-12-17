@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 
-import styles from "./books.module.css";
-
-import BookCard from "../../components/molecule/BookCard";
+import BookList from "../../components/organisms/BookList";
+import StatusMessage from "../../components/atoms/StatusMessage";
 
 import { getBooks } from "../../services/api";
 
@@ -30,6 +29,8 @@ export default function Books() {
     <section>
       <h1>Livros</h1>
 
+      {isLoading && <StatusMessage>Carregando livros...</StatusMessage>}
+
       {isLoading ? (
         <p>Carregando livros...</p>
       ) : (
@@ -38,11 +39,7 @@ export default function Books() {
 
       {errorMessage != "" && <p>{errorMessage}</p>}
 
-      <ul>
-        {books.map((book) => (
-          <BookCard key={book.id} book={book} />
-        ))}
-      </ul>
+      {books.length > 0 && <BookList books={books} />}
     </section>
   );
 }
