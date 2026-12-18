@@ -6,7 +6,7 @@ export default function BookList({ books }) {
   return (
     <ul className={styles.list}>
       {books.map((book) => (
-        <li className={styles.item} key={book.id}>
+        <li key={book.id} className={styles.item}>
           <BookCard book={book} />
         </li>
       ))}
