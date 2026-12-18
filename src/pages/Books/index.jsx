@@ -31,13 +31,13 @@ export default function Books() {
 
       {isLoading && <StatusMessage>Carregando livros...</StatusMessage>}
 
-      {isLoading ? (
-        <p>Carregando livros...</p>
-      ) : (
-        books.length == 0 && <p>Lista de livros vazia</p>
+      {errorMessage != "" && (
+        <StatusMessage isError>{errorMessage}</StatusMessage>
       )}
 
-      {errorMessage != "" && <p>{errorMessage}</p>}
+      {!isLoading && errorMessage == "" && books.length == 0 && (
+        <StatusMessage>Lista de livros vazia</StatusMessage>
+      )}
 
       {books.length > 0 && <BookList books={books} />}
     </section>

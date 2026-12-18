@@ -1,11 +1,12 @@
 import styles from "./book-list.module.css";
-import BookCard from "../../organisms/BookCard";
+
+import BookCard from "../../molecule/BookCard";
 
 export default function BookList({ books }) {
   return (
     <ul className={styles.list}>
-      {books.map(() => (
-        <li className={styles.item}>
+      {books.map((book) => (
+        <li className={styles.item} key={book.id}>
           <BookCard book={book} />
         </li>
       ))}
