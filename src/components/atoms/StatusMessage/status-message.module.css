@@ -1,0 +1,11 @@
+.message,
+.error {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.error {
+  color: #b3261e;
+  border: 1px solid #b3261e;
+}

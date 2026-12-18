@@ -1,5 +1,6 @@
 import styles from "./book-list.module.css";
-import BookCard from "../../organisms/BookCard";
+
+import BookCard from "../../molecule/BookCard";
 
 export default function BookList({ books }) {
   return (
